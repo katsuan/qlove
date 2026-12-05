@@ -1,0 +1,88 @@
+/* くらぶ 〜Qlove〜 の入口。部品は Q キット（https://katsuan.github.io/oqrn/shared/ui.css）。
+ * ここには Qlove の字と、入口にしかない見た目（部の目次・ツールのカード・最近つかった）だけを置く */
+:root {
+  --ls-font: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+}
+
+/* 背景は平らな1色（--ls-bg）。html・body の背景・字の色・字の形は Q キットが付ける */
+body { -webkit-font-smoothing: antialiased; }
+.ls-page { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+.lead { margin-top: -8px; }
+a { color: inherit; }
+
+/* ---- 最近つかった（ツールが覚えた conneqt:recent） ---- */
+/* 並びが画面より長いときは、ページを横にのばさず、この列の中だけ横にすべらせる */
+.recent { min-width: 0; }
+.recent-title { margin: 0 0 8px; color: var(--ls-subtext); font-size: 12px; font-weight: 700; }
+.recent-list { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+.recent-list a {
+  display: grid; justify-items: center; gap: 4px; width: 64px;
+  font-size: 11px; font-weight: 700; text-decoration: none; text-align: center; line-height: 1.3;
+}
+.recent-list img { width: 48px; height: 48px; border-radius: 12px; background: var(--ls-surface); border: 1px solid var(--ls-line); }
+
+/* ---- おくるん（入口のいちばん上） ---- */
+.hub-card,
+.q-main {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start;
+  text-decoration: none;
+}
+.hub-card {
+  padding: 16px; border-radius: var(--ls-radius-lg);
+  background: var(--ls-surface); border: 2px solid var(--ls-accent);
+}
+.hub-card img { width: 48px; height: 48px; border-radius: 12px; }
+.hub-body, .q-body { display: grid; gap: 4px; min-width: 0; }
+.hub-name, .q-name { font-size: 17px; font-weight: 800; line-height: 1.4; }
+.hub-name small, .q-name small { margin-left: 4px; color: var(--ls-subtext); font-size: 12px; font-weight: 700; }
+.hub-tag {
+  display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; vertical-align: 2px;
+  background: var(--ls-accent-soft); color: var(--ls-accent-ink); font-size: 11px; font-weight: 800;
+}
+.hub-copy { color: var(--ls-accent-ink); font-size: 14px; font-weight: 800; }
+.hub-lead, .q-lead { color: var(--ls-subtext); font-size: 13px; line-height: 1.6; }
+
+/* ---- 部の目次 ---- */
+.club-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.club-nav a {
+  display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 8px; border-radius: 999px;
+  background: var(--ls-surface); border: 1px solid var(--ls-line); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+
+/* ---- 部とツールのカード ---- */
+.club { display: grid; gap: 8px; scroll-margin-top: 16px; }
+.club-head { margin: 16px 0 0; font-size: 18px; font-weight: 800; }
+.club-desc { margin: 0 0 8px; color: var(--ls-subtext); font-size: 13px; }
+.q-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 720px) { .q-list { grid-template-columns: 1fr 1fr; } }
+.q-card {
+  display: grid; gap: 8px; padding: 16px; border-radius: var(--ls-radius-md);
+  background: var(--ls-surface); border: 1px solid var(--ls-line); border-left: 5px solid var(--q, var(--ls-accent));
+}
+.q-main img { width: 48px; height: 48px; border-radius: 12px; }
+.q-also {
+  display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; vertical-align: 2px;
+  background: var(--ls-surface-sub); border: 1px solid var(--ls-line); color: var(--ls-subtext); font-size: 10px; font-weight: 700;
+}
+.q-copy { color: var(--q, var(--ls-accent-ink)); font-size: 14px; font-weight: 800; }
+.q-next {
+  display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: var(--ls-radius-sm);
+  background: var(--ls-surface-sub); color: var(--ls-subtext); font-size: 12px; line-height: 1.5; text-decoration: none;
+}
+.q-next b { color: var(--ls-text); font-weight: 800; white-space: nowrap; }
+
+.foot { margin-top: 32px; color: var(--ls-subtext); font-size: 12px; }
+.foot p { margin: 8px 0; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; } /* 押せる高さ（q-oqrn docs/ux.md C3） */
+
+@media (prefers-color-scheme: dark) {
+  /* ツールの色は濃いものが多いので、暗い背景では明るくして読めるように */
+  :root[data-ls-dark="auto"] .q-copy { color: color-mix(in srgb, var(--q, #8f74ff) 55%, white); }
+}
+
+/* 引っこしの案内（?moved=）：アイコンと見出しを1行に、その下に説明と新しい入口のボタン */
+.moved { display: grid; gap: 8px; }
+.moved[hidden] { display: none; }
+.moved-head { display: flex; align-items: center; gap: 8px; }
+.moved-head img { flex: 0 0 auto; border-radius: 8px; }
+.moved-title { margin: 0; font-size: 16px; font-weight: 700; }
